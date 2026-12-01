@@ -357,6 +357,34 @@ def journey_html(heading, show_city=True):
             f'<p class="journey-key mono"><span class="k-pre"></span>Infrastructure and architecture <span class="k-ai"></span>Building AI solutions, since {AI_SINCE}</p></section>')
 
 
+def spotlight_html(pg):
+    """A featured talk shown near the top of the home and speaking pages (profile.yml 'spotlight')."""
+    sp = PROFILE.get("spotlight") or {}
+    k = next((x for x in KEYNOTES if x["slug"] == sp.get("talk")), None)
+    if not k:
+        return ""
+    page = pg.rel("speaking/" + k["slug"] + "/index.html")
+    btns = [f'<a class="btn primary" href="{e(l["url"])}">{e(l["label"])} ↗</a>' for l in (k.get("links") or [])[:1]]
+    btns.append(f'<a class="btn" href="{page}">Read the keynote</a>')
+    for slug in sp.get("also", []):
+        o = next((x for x in KEYNOTES if x["slug"] == slug), None)
+        if o:
+            btns.append(f'<a class="btn" href="{pg.rel("speaking/" + o["slug"] + "/index.html")}">{"Panel" if "panel" in talk_kinds(o) else "Session"}: {e(o["title"])}</a>')
+    img = ""
+    if k["photos"]:
+        cap = (k.get("captions") or {}).get(k["photos"][0].name) or k["title"]
+        img = f'<a class="sp-art" href="{page}"><img src="{pg.rel(keynote_photo_rel(k, k["photos"][0]))}" alt="{e(cap)}" loading="lazy"></a>'
+    meta = " · ".join(x for x in (k.get("role"), k["event"], k.get("city")) if x)
+    return f"""<section class="block spotlight-block"><div class="wrap"><div class="spotlight">
+  <div class="sp-text"><span class="mono kicker">{e(sp.get("kicker") or "Featured")}</span>
+    <h2>{e(sp.get("heading") or k["title"])}</h2>
+    <p class="sp-meta mono">{e(meta)}</p>
+    <p class="sp-line">{e(sp.get("line") or first_para(k["body"], 220))}</p>
+    <div class="cta">{"".join(btns)}</div></div>
+  {img}
+</div></div></section>"""
+
+
 def build_home():
     pg = Page("index.html")
     first, last = PROFILE["name"].split(" ", 1)
@@ -393,6 +421,9 @@ def build_home():
         p = posts_by_slug.get(idea.get("post"))
         if p:
             links.append(f'<a class="idea-more" href="{pg.rel("blog/" + p["slug"] + "/index.html")}">On the blog: {e(p["title"])} →</a>')
+        t = next((k for k in KEYNOTES if k["slug"] == idea.get("talk")), None)
+        if t:
+            links.append(f'<a class="idea-read" href="{pg.rel("speaking/" + t["slug"] + "/index.html")}"><span class="mono">{e(t.get("role") or "Talk")} · {e(t["event"])}</span>{e(t["title"])} →</a>')
         if idea.get("book"):
             links.append(f'<a class="idea-more" href="{pg.rel(URLS["books"])}">The book: Own Your AI →</a>')
         ideas.append(f'<article class="idea"><span class="idea-no mono">{n:02d}</span><h3>{e(idea["name"])}</h3>'
@@ -448,6 +479,7 @@ def build_home():
   </div>
 </div></header>
 <main>
+{spotlight_html(pg)}
 {ideas_html}
 <section class="block"><div class="wrap">
   <div class="sec-head"><span class="stop">→</span><h2><em class="accent-word">On Stage.</em> Moving AI Forward</h2><p class="sec-sub">Selected keynotes and conversations with leaders building the future of AI.</p><div class="more"><a href="{pg.rel(URLS['speaking'])}">All {len(KEYNOTES)} keynotes, panels and talks →</a></div></div>
@@ -744,7 +776,7 @@ def build_speaking():
     jump = '<nav class="jump mono" aria-label="On this page"><a href="#events">On stage</a><a href="#all-talks">All talks</a><a href="#archive">Photo archive</a></nav>'
     body = page_head("03", "Speaking", "Keynotes, panels, papers and executive round tables on AI factories, sovereign AI, AI economics and smart cities. Each event lists the date, city, role, what was discussed and where to read more.",
                      [], page_art(pg, "speaking")) + f"""
-<main class="inner"><div class="wrap">{jump}
+<main class="inner">{spotlight_html(pg).replace('<section class="block spotlight-block">', '<section class="spotlight-block sp-top">', 1)}<div class="wrap">{jump}
 <div id="tl-results">
 <div class="sec-head" id="events"><span class="stop">→</span><h2><em class="accent-word">On Stage.</em> Moving AI Forward</h2></div>
 <div class="ev-grid" data-group>{"".join(events)}</div>
@@ -758,7 +790,12 @@ def build_speaking():
 
 
 def video_embed(k):
-    m = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", k.get("video") or "")
+    v = str(k.get("video") or "")
+    if v.lower().endswith((".mp4", ".webm")) and (k["folder"] / v).exists():
+        poster = f' poster="photos/{e(k["photos"][0].name)}"' if k["photos"] else ""
+        return (f'<h2 class="sub-h">Recording</h2><div class="video"><video controls preload="metadata" playsinline{poster} '
+                f'aria-label="{e("Recording: " + k["title"])}"><source src="{e(v)}" type="video/{v.rsplit(".", 1)[1].lower()}"></video></div>')
+    m = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", v)
     if not m:
         return ""
     return (f'<h2 class="sub-h">Recording</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{m.group(1)}" '
@@ -1159,6 +1196,10 @@ def main():
             dest.mkdir(parents=True, exist_ok=True)
             for p in k["photos"]:
                 shutil.copy(p, dest / p.name)
+        v = str(k.get("video") or "")
+        if v.lower().endswith((".mp4", ".webm")) and (k["folder"] / v).exists():
+            (OUT / "speaking" / k["slug"]).mkdir(parents=True, exist_ok=True)
+            shutil.copy(k["folder"] / v, OUT / "speaking" / k["slug"] / v)
 
     if (CONTENT / "gallery").exists():
         shutil.copytree(CONTENT / "gallery", OUT / "gallery", dirs_exist_ok=True)
