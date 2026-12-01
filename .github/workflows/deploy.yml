@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0   # full history, so the sitemap can date each page by its last real change
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

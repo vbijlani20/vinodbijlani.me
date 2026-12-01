@@ -1087,13 +1087,35 @@ def page_images(path, content):
     return seen
 
 
+def last_changed(*paths):
+    """Date of the last commit that touched any of these paths (needs full git history; falls back to today)."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *map(str, paths)], cwd=ROOT,
+                             capture_output=True, text=True, timeout=20).stdout.strip()
+        return out or dt.date.today().isoformat()
+    except Exception:
+        return dt.date.today().isoformat()
+
+
+def page_sources(path):
+    """The content a page is built from, so its sitemap date only changes when that content does."""
+    parts = path.split("/")
+    if parts[0] == "speaking" and len(parts) == 3 and (CONTENT / "keynotes" / parts[1]).exists():
+        return [CONTENT / "keynotes" / parts[1]]
+    if parts[0] == "speaking" and len(parts) > 2 and parts[1] == "photos":
+        return [CONTENT / "gallery", CONTENT / "gallery.yml"]
+    if parts[0] == "blog" and len(parts) == 3:
+        return sorted((CONTENT / "blog").glob(f"*{parts[1]}.md")) or [CONTENT / "blog"]
+    return [CONTENT]  # home and listing pages change whenever anything is added
+
+
 def build_sitemap(pages):
     """pages: list of (path, html). Lists each page plus the images on it."""
-    today = dt.date.today().isoformat()
     urls = ""
     for path, content in pages:
         imgs = "".join(f"<image:image><image:loc>{e(u)}</image:loc></image:image>" for u in page_images(path, content))
-        urls += f"<url><loc>{SITE_URL}/{path.replace('index.html', '').replace('.html', '')}</loc><lastmod>{today}</lastmod>{imgs}</url>"
+        urls += f"<url><loc>{SITE_URL}/{path.replace('index.html', '').replace('.html', '')}</loc><lastmod>{last_changed(*page_sources(path))}</lastmod>{imgs}</url>"
     return ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             f'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{urls}</urlset>')
 
