@@ -920,16 +920,10 @@ footer a:hover{color:var(--ink)}
 .stack-mini .stack-now b{color:var(--accent)}
 .js .stack-mini .stackviz.in.has-active .layer:not(.lit),.stack-mini .stackviz.has-active .layer:not(.lit){opacity:.5}
 
-/* v24: featured talk spotlight (home and speaking) */
-.spotlight{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:center;padding:clamp(24px,4vw,44px);border-radius:20px;border:1px solid var(--line);background:var(--surface);position:relative;overflow:hidden}
-.spotlight::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--accent)}
-.spotlight .kicker{color:var(--accent-ink);background:var(--accent);padding:4px 10px;border-radius:999px;display:inline-block}
-.spotlight h2{font-size:clamp(30px,4vw,48px);font-weight:800;letter-spacing:-.02em;margin:14px 0 8px}
-.sp-meta{margin:0 0 14px}
-.sp-line{font-size:17px;line-height:1.55;max-width:58ch;margin:0}
-.spotlight .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.sp-art img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
-.sp-top{padding-bottom:40px}
+/* v24: highlighted talk (highlight: true) on the existing cards and rows */
+.is-hl{border:2px solid var(--accent) !important;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.talk-row.is-hl{padding:14px 16px;background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.idea.is-hl{background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.hl-badge{display:inline-block;align-self:flex-start;background:var(--accent);color:var(--accent-ink);padding:3px 9px;border-radius:999px;font-size:11px;margin-bottom:6px}
 .ideas{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .video video{position:absolute;inset:0;width:100%;height:100%;background:#000}
-@media (max-width:900px){ .spotlight{grid-template-columns:1fr} .sp-art{order:-1} }

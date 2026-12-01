@@ -27,7 +27,7 @@ Two or three sentences about the talk. These appear on the talk's page.
 
 A recording can be a YouTube link, or a video file you host yourself: put `recording.mp4` in the talk's folder and add `video: recording.mp4` to its `index.md` (keep it under 100 MB).
 
-To feature a talk near the top of the home and speaking pages, set `spotlight:` in `content/profile.yml`.
+To highlight a talk in amber wherever it appears, add `highlight: true` to its `index.md`.
 
 Photos are resized to 1,800 px and compressed automatically (iPhone HEIC works too). Up to 12 per talk.
 

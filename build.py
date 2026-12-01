@@ -357,32 +357,9 @@ def journey_html(heading, show_city=True):
             f'<p class="journey-key mono"><span class="k-pre"></span>Infrastructure and architecture <span class="k-ai"></span>Building AI solutions, since {AI_SINCE}</p></section>')
 
 
-def spotlight_html(pg):
-    """A featured talk shown near the top of the home and speaking pages (profile.yml 'spotlight')."""
-    sp = PROFILE.get("spotlight") or {}
-    k = next((x for x in KEYNOTES if x["slug"] == sp.get("talk")), None)
-    if not k:
-        return ""
-    page = pg.rel("speaking/" + k["slug"] + "/index.html")
-    btns = [f'<a class="btn primary" href="{e(l["url"])}">{e(l["label"])} ↗</a>' for l in (k.get("links") or [])[:1]]
-    btns.append(f'<a class="btn" href="{page}">Read the keynote</a>')
-    for slug in sp.get("also", []):
-        o = next((x for x in KEYNOTES if x["slug"] == slug), None)
-        if o:
-            btns.append(f'<a class="btn" href="{pg.rel("speaking/" + o["slug"] + "/index.html")}">{"Panel" if "panel" in talk_kinds(o) else "Session"}: {e(o["title"])}</a>')
-    img = ""
-    if k["photos"]:
-        cap = (k.get("captions") or {}).get(k["photos"][0].name) or k["title"]
-        img = f'<a class="sp-art" href="{page}"><img src="{pg.rel(keynote_photo_rel(k, k["photos"][0]))}" alt="{e(cap)}" loading="lazy"></a>'
-    meta = " · ".join(x for x in (k.get("role"), k["event"], k.get("city")) if x)
-    return f"""<section class="block spotlight-block"><div class="wrap"><div class="spotlight">
-  <div class="sp-text"><span class="mono kicker">{e(sp.get("kicker") or "Featured")}</span>
-    <h2>{e(sp.get("heading") or k["title"])}</h2>
-    <p class="sp-meta mono">{e(meta)}</p>
-    <p class="sp-line">{e(sp.get("line") or first_para(k["body"], 220))}</p>
-    <div class="cta">{"".join(btns)}</div></div>
-  {img}
-</div></div></section>"""
+def hl(k, cls=""):
+    """Extra class and badge for a talk marked 'highlight: true'."""
+    return (f"{cls} is-hl".strip(), '<span class="hl-badge mono">Featured</span>') if k.get("highlight") else (cls, "")
 
 
 def build_home():
@@ -398,7 +375,8 @@ def build_home():
     talks = []
     for k in featured:
         img = f'<img src="{pg.rel(keynote_photo_rel(k, k["photos"][0]))}" alt="{e(PROFILE['name'] + ' speaking at ' + k['event'])}" loading="lazy">' if k["photos"] else '<div class="ph" aria-hidden="true"></div>'
-        talks.append(f'<a class="talk-card" href="{pg.rel("speaking/" + k["slug"] + "/index.html")}">{img}<div class="body"><span class="mono">{e(date_display(k.get("date")))} · {e(k.get("role", ""))}</span><h3>{e(k["title"])}</h3><p>{e(k["event"])}</p></div></a>')
+        c, badge = hl(k, "talk-card")
+        talks.append(f'<a class="{c}" href="{pg.rel("speaking/" + k["slug"] + "/index.html")}">{img}<div class="body">{badge}<span class="mono">{e(date_display(k.get("date")))} · {e(k.get("role", ""))}</span><h3>{e(k["title"])}</h3><p>{e(k["event"])}</p></div></a>')
 
     by_url = {a["url"]: a for a in ARTICLES if a.get("url")}
     posts_by_slug = {p["slug"]: p for p in POSTS}
@@ -426,7 +404,7 @@ def build_home():
             links.append(f'<a class="idea-read" href="{pg.rel("speaking/" + t["slug"] + "/index.html")}"><span class="mono">{e(t.get("role") or "Talk")} · {e(t["event"])}</span>{e(t["title"])} →</a>')
         if idea.get("book"):
             links.append(f'<a class="idea-more" href="{pg.rel(URLS["books"])}">The book: Own Your AI →</a>')
-        ideas.append(f'<article class="idea"><span class="idea-no mono">{n:02d}</span><h3>{e(idea["name"])}</h3>'
+        ideas.append(f'<article class="idea{" is-hl" if idea.get("highlight") else ""}"><span class="idea-no mono">{n:02d}</span><h3>{e(idea["name"])}</h3>'
                      f'<p class="idea-line">{e(idea["line"])}</p>'
                      f'<div class="idea-links">{"".join(links)}</div></article>')
     ideas_html = f"""<section class="block ideas-block"><div class="wrap">
@@ -479,7 +457,6 @@ def build_home():
   </div>
 </div></header>
 <main>
-{spotlight_html(pg)}
 {ideas_html}
 <section class="block"><div class="wrap">
   <div class="sec-head"><span class="stop">→</span><h2><em class="accent-word">On Stage.</em> Moving AI Forward</h2><p class="sec-sub">Selected keynotes and conversations with leaders building the future of AI.</p><div class="more"><a href="{pg.rel(URLS['speaking'])}">All {len(KEYNOTES)} keynotes, panels and talks →</a></div></div>
@@ -725,9 +702,10 @@ def build_speaking():
         n = len(k["photos"])
         meta = " · ".join(x for x in (date_display(k.get("date")), (k.get("city") or "").replace("ICC ", ""), k.get("role", "")) if x)
         li = f'<a class="ev-li" href="{e(k["linkedin"])}">LinkedIn post ↗</a>' if k.get("linkedin") else ""
-        events.append(f"""<article class="ev-card" data-record data-kind="{' '.join(talk_kinds(k))}">
+        c, badge = hl(k, "ev-card")
+        events.append(f"""<article class="{c}" data-record data-kind="{' '.join(talk_kinds(k))}">
   <a class="ev-cover" href="{page}"><img src="{pg.rel(keynote_photo_rel(k, cover))}" alt="{e(alt)}" loading="lazy"><span class="ev-count mono">{n} photo{'s' if n != 1 else ''}</span></a>
-  <div class="ev-body"><span class="mono">{e(meta)}</span>
+  <div class="ev-body">{badge}<span class="mono">{e(meta)}</span>
     <h3><a href="{page}">{e(k['title'])}</a></h3>
     <p class="event-name">{e(k['event'])}</p>
     <p class="ev-sum">{e(first_para(k['body'], 170))}</p>
@@ -767,8 +745,9 @@ def build_speaking():
                              + [f'<span class="chip hot">{len(k["photos"])} photo{"s" if len(k["photos"]) > 1 else ""}</span>' if k["photos"] and not k.get("graphic") else "",
                                 '<span class="chip">LinkedIn</span>' if k.get("linkedin") else ""])
             summ = first_para(k["body"], 180)
-            lis.append(f"""<li data-record data-kind="{' '.join(kinds)}"><a class="talk-row" href="{pg.rel('speaking/' + k['slug'] + '/index.html')}">
-  <div><div class="tl-head"><h3>{e(k['title'])}</h3></div>
+            c, badge = hl(k, "talk-row")
+            lis.append(f"""<li data-record data-kind="{' '.join(kinds)}"><a class="{c}" href="{pg.rel('speaking/' + k['slug'] + '/index.html')}">
+  <div>{badge}<div class="tl-head"><h3>{e(k['title'])}</h3></div>
   <div class="tl-meta">{e(date_display(k.get('date')))} · {e(k.get('role', ''))}{(' · ' + e(k['city'])) if k.get('city') else ''}</div>
   <p class="tl-body">{e(k['event'])}</p>{f'<p class="tl-sum">{e(summ)}</p>' if summ else ''}<div class="chips">{badges}</div></div>{thumb}</a></li>""")
         parts.append(f'<div class="year-group" data-group><div class="year-mark">{y}</div><ol class="timeline" style="margin-bottom:12px">{"".join(lis)}</ol></div>')
@@ -776,7 +755,7 @@ def build_speaking():
     jump = '<nav class="jump mono" aria-label="On this page"><a href="#events">On stage</a><a href="#all-talks">All talks</a><a href="#archive">Photo archive</a></nav>'
     body = page_head("03", "Speaking", "Keynotes, panels, papers and executive round tables on AI factories, sovereign AI, AI economics and smart cities. Each event lists the date, city, role, what was discussed and where to read more.",
                      [], page_art(pg, "speaking")) + f"""
-<main class="inner">{spotlight_html(pg).replace('<section class="block spotlight-block">', '<section class="spotlight-block sp-top">', 1)}<div class="wrap">{jump}
+<main class="inner"><div class="wrap">{jump}
 <div id="tl-results">
 <div class="sec-head" id="events"><span class="stop">→</span><h2><em class="accent-word">On Stage.</em> Moving AI Forward</h2></div>
 <div class="ev-grid" data-group>{"".join(events)}</div>
