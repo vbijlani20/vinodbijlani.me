@@ -18,6 +18,7 @@ links:
   url: https://next.frame.io/share/3f3452c9-fb27-4ced-858a-72329c8b6e87/view/7c1ed5bd-9209-4333-8b04-b4a75e056bd6
 - label: Event page
   url: https://www.hpe.com/asia_pac/en/events/discover-more.html
+video: recording.mp4
 ---
 
 Keynote at HPE Discover More Southeast Asia 2026, The Mulia, Bali, on 20 November 2026. I opened the financial services track with the welcome address, then presented **Trusted AI for Financial Services** with Jayaprada K, HPE's AI Governance and Sustainability Leader for Asia Pacific, proposing the **AI Trust Factory**.
