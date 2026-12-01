@@ -1,0 +1,55 @@
+# Downloads a talk recording from a share link (e.g. Frame.io), compresses it under 95 MB,
+# adds it to the talk's page and republishes. Run by hand: Actions → Fetch a talk recording → Run workflow.
+name: Fetch a talk recording
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Share link to the video (Frame.io, Vimeo, a direct .mp4 …)
+        required: true
+      talk:
+        description: Talk folder name under content/keynotes (e.g. 2026-11-hpe-discover-more-sea-bali)
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install playwright yt-dlp && python -m playwright install --with-deps chromium
+      - name: Download and compress
+        env:
+          VIDEO_URL: ${{ inputs.url }}
+          TALK: ${{ inputs.talk }}
+        run: python scripts/fetch_video.py "$VIDEO_URL" "$TALK"
+      - name: Screenshots of the share page (for troubleshooting)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: share-page-screenshots
+          path: /tmp/video/*.png
+          if-no-files-found: ignore
+      - name: Commit the recording
+        env:
+          TALK: ${{ inputs.talk }}
+        run: |
+          git config user.name "website-bot"
+          git config user.email "website-bot@users.noreply.github.com"
+          git add content/keynotes
+          git commit -m "Add recording to $TALK"
+          git push
+
+  deploy:
+    needs: fetch
+    uses: ./.github/workflows/deploy.yml

@@ -772,7 +772,7 @@ def video_embed(k):
     v = str(k.get("video") or "")
     if v.lower().endswith((".mp4", ".webm")) and (k["folder"] / v).exists():
         poster = f' poster="photos/{e(k["photos"][0].name)}"' if k["photos"] else ""
-        return (f'<h2 class="sub-h">Recording</h2><div class="video"><video controls preload="metadata" playsinline{poster} '
+        return (f'<h2 class="sub-h" id="recording">Recording</h2><div class="video"><video controls preload="metadata" playsinline{poster} '
                 f'aria-label="{e("Recording: " + k["title"])}"><source src="{e(v)}" type="video/{v.rsplit(".", 1)[1].lower()}"></video></div>')
     m = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", v)
     if not m:
@@ -792,6 +792,9 @@ def build_keynote(k):
         gallery = (f'<h2 class="sub-h">Photos <span class="mono">· {n}</span></h2>'
                    + captioned_grid(pg, [(keynote_photo_rel(k, ph), caps.get(ph.name) or k["event"], k["event"], cred.get("label"), cred.get("url")) for ph in k["photos"]]))
     links = list(k.get("links") or [])
+    v = str(k.get("video") or "")
+    if v.lower().endswith((".mp4", ".webm")) and (k["folder"] / v).exists():  # hosted here: play it on the page
+        links = [dict(l, url="#recording") if l.get("label", "").lower().startswith("watch") else l for l in links]
     if k.get("linkedin"):
         links.insert(0, {"label": "Read the LinkedIn post", "url": k["linkedin"]})
     btns = "".join(f'<a class="btn{" primary" if i == 0 else ""}" href="{e(l["url"])}">{e(l["label"])}</a>' for i, l in enumerate(links))
