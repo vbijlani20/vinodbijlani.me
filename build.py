@@ -771,9 +771,11 @@ def build_speaking():
 def video_embed(k):
     v = str(k.get("video") or "")
     if v.lower().endswith((".mp4", ".webm")) and (k["folder"] / v).exists():
-        poster = f' poster="photos/{e(k["photos"][0].name)}"' if k["photos"] else ""
-        return (f'<h2 class="sub-h" id="recording">Recording</h2><div class="video"><video controls preload="metadata" playsinline{poster} '
-                f'aria-label="{e("Recording: " + k["title"])}"><source src="{e(v)}" type="video/{v.rsplit(".", 1)[1].lower()}"></video></div>')
+        pf = Path(v).with_suffix(".jpg").name  # a still from the video, if saved next to it
+        poster = f' poster="{e(pf)}"' if (k["folder"] / pf).exists() else (f' poster="photos/{e(k["photos"][0].name)}"' if k["photos"] else "")
+        label = k.get("video_label") or "Recording"
+        return (f'<h2 class="sub-h" id="recording">{e(label)}</h2><div class="video"><video controls preload="metadata" playsinline{poster} '
+                f'aria-label="{e(label + ": " + k["title"])}"><source src="{e(v)}" type="video/{v.rsplit(".", 1)[1].lower()}"></video></div>')
     m = re.search(r"(?:v=|youtu\.be/)([\w-]{11})", v)
     if not m:
         return ""
@@ -1182,6 +1184,8 @@ def main():
         if v.lower().endswith((".mp4", ".webm")) and (k["folder"] / v).exists():
             (OUT / "speaking" / k["slug"]).mkdir(parents=True, exist_ok=True)
             shutil.copy(k["folder"] / v, OUT / "speaking" / k["slug"] / v)
+            if (k["folder"] / Path(v).with_suffix(".jpg").name).exists():
+                shutil.copy(k["folder"] / Path(v).with_suffix(".jpg").name, OUT / "speaking" / k["slug"] / Path(v).with_suffix(".jpg").name)
 
     if (CONTENT / "gallery").exists():
         shutil.copytree(CONTENT / "gallery", OUT / "gallery", dirs_exist_ok=True)

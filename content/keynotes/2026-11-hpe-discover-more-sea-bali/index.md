@@ -14,11 +14,12 @@ captions:
   05.jpg: 'Opening the financial services track with the welcome address.'
   06.jpg: 'The financial services track at The Mulia, Bali.'
 links:
-- label: Watch the recording
+- label: Watch the video
   url: https://next.frame.io/share/3f3452c9-fb27-4ced-858a-72329c8b6e87/view/7c1ed5bd-9209-4333-8b04-b4a75e056bd6
 - label: Event page
   url: https://www.hpe.com/asia_pac/en/events/discover-more.html
 video: recording.mp4
+video_label: 'Video: in conversation at HPE Discover More Southeast Asia'
 ---
 
 Keynote at HPE Discover More Southeast Asia 2026, The Mulia, Bali, on 20 November 2026. I opened the financial services track with the welcome address, then presented **Trusted AI for Financial Services** with Jayaprada K, HPE's AI Governance and Sustainability Leader for Asia Pacific, proposing the **AI Trust Factory**.
