@@ -1,0 +1,352 @@
+# LinkedIn infographics, newest first. Each one gets its own page at /blog/infographics/<slug>/ and a card in the gallery.
+# To add one: put the GIF, PNG or WebP in content/infographics/, then copy a block below and change the fields.
+#   src: blog/infographics/img/<file name>   (or blog/media/<file> for an image a blog post already uses)
+#   post: the blog post's slug (optional) · linkedin: the LinkedIn post URL (optional)
+# Dates are YYYY-MM-DD, or YYYY-MM when only the month is known.
+- slug: who-holds-asia-pacifics-megawatts
+  title: Who Holds Asia-Pacific's Megawatts?
+  date: '2026-11-27'
+  topic: Data centres
+  description: The 10 largest data centre platforms in APAC ranked by disclosed capacity, from GDS, VNET and CDC to AirTrunk, DayOne, Princeton Digital Group, Bridge, NEXTDC, CtrlS and NTT DATA, split into live, building and planned.
+  post: who-actually-holds-the-megawatts-in-apac
+  src: blog/infographics/img/who-holds-asia-pacifics-megawatts.gif
+- slug: ai-factories-delivered-inside-the-pod
+  title: 'AI Factories, Delivered: Inside the Pod'
+  date: '2026-11-12'
+  topic: AI infrastructure
+  src: blog/media/ai-factories-delivered.webp
+  post: ai-factories-delivered
+  description: NVIDIA's DSX POD reference design, what a modular AI factory includes, and the providers and offerings building them, from HPE AI Mod POD to Schneider Electric, Flex, Eaton and Crusoe.
+- slug: global-data-centre-capacity-planned-additions-2030
+  title: 'Global Data Centre Capacity: Planned Additions by 2030'
+  date: '2026-11-09'
+  topic: Data centres
+  src: blog/media/planned-capacity-additions-2030.gif
+  post: how-much-data-centre-capacity-will-be-live-by-2030
+  description: Planned data centre capacity additions by country to 2030, led by the United States (45-47 GW), China (26-28 GW), Malaysia, Australia and India.
+- slug: ai-factories-delivered-13-offerings
+  title: 'AI Factories, Delivered: 13 Offerings'
+  date: 2026-11
+  topic: AI infrastructure
+  description: Types of prefabricated AI factory offering, from reference designs to modular data halls, with NVIDIA DSX POD and offerings from HPE, Schneider Electric, Vertiv, Eaton, Delta, Siemens, LG CNS, GIGABYTE, Flex, Crusoe and Armada.
+  src: blog/infographics/img/ai-factories-delivered-13-offerings.gif
+- slug: agentic-ai-attacks-2026
+  title: Agentic AI Attacks 2026
+  date: 2026-11
+  topic: AI security & governance
+  description: Reported agentic AI attacks and incidents in 2026, from a retail hacking campaign to agent intrusions at Hugging Face and public-data probes, with what was confirmed, disputed or failed.
+  src: blog/infographics/img/agentic-ai-attacks-2026.gif
+- slug: ai-usage-grew-52x-costs-fell-90-percent
+  title: AI Usage Grew 52x. Costs Fell 90%.
+  date: 2026-11
+  topic: AI economics
+  description: Six companies, including Revolut, Prosus, Atlassian, Parity, IBM with Red Hat and Sword Health, that cut AI costs by running AI like a token factory.
+  src: blog/infographics/img/ai-usage-grew-52x-costs-fell-90-percent.gif
+- slug: tokens-are-the-new-gigabytes
+  title: 'Tokens Are the New Gigabytes: Asia''s Token Economy'
+  date: 2026-11
+  topic: AI economics
+  description: Ten token economy initiatives across Asia, from China Mobile, Foxconn, Yotta, FPT and Singtel to SoftBank, SK Telecom, NAVER, Aolani and Lintasarta, six live and four coming in 2027-2028.
+  src: blog/infographics/img/tokens-are-the-new-gigabytes.gif
+- slug: how-a-1-gw-ai-data-centre-is-built
+  title: How a 1 GW AI Data Centre Is Built
+  date: 2026-11
+  topic: AI infrastructure
+  description: 'From one NVL72 rack (72 GPUs, about 135 kW) to a data hall to a 1 GW site: about 5,700 racks and 410,000 GPUs, where the power goes, and how rack density keeps rising.'
+  src: blog/infographics/img/how-a-1-gw-ai-data-centre-is-built.gif
+- slug: gpus-need-more-than-one-fast-network
+  title: GPUs Need More Than One Fast Network
+  date: 2026-11
+  topic: AI infrastructure
+  description: 'The six network roles inside an AI factory: front-end, scale-up, scale-out, storage, in-band control and out-of-band management, with the technology and design goal for each.'
+  src: blog/infographics/img/gpus-need-more-than-one-fast-network.gif
+- slug: the-ai-value-chain-watts-tokens-trusted-software
+  title: 'Watts to Tokens to Trusted Software: The AI Value Chain'
+  date: 2026-11
+  topic: AI economics
+  description: 'The AI value chain as one refinery: the AI factory turns power into compute, the token factory turns compute into tokens, and the software factory turns tokens into verified software.'
+  src: blog/infographics/img/the-ai-value-chain-watts-tokens-trusted-software.gif
+- slug: from-data-centres-to-ai-factories
+  title: From Data Centres to AI Factories
+  date: '2026-10-26'
+  topic: Data centres
+  src: blog/media/evolution-of-data-center.gif
+  post: from-data-centres-to-ai-factories
+  description: How the data centre evolved from raised-floor CPUs in 2000 to rack-scale GB200 NVL72 systems, as rack power rose from 2-5 kW to around 120 kW.
+- slug: gpu-plus-model-is-not-a-token-factory
+  title: GPU + Model ≠ Token Factory
+  date: '2026-10-21'
+  topic: AI infrastructure
+  src: blog/media/token-factory-10-features.gif
+  post: where-ai-gets-hard
+  description: 'What it takes to build a token factory: ten capabilities across economics, security, multi-tenancy, operations and governance.'
+- slug: the-economics-of-the-enterprise-ai-factory
+  title: 'The Economics of the Enterprise AI Factory: Tokenomics vs Datanomics'
+  date: '2026-10-15'
+  topic: AI economics
+  src: blog/media/tokenomics-vs-datanomics.gif
+  post: tokenomics-and-datanomics
+  description: 'Tokenomics and datanomics side by side: cost drivers, KPIs, where cost hides, the risks if ignored, how to optimise and who owns each.'
+- slug: where-should-your-ai-workload-run
+  title: Where Should Your AI Workload Run? 4 Ways to Run AI Compute
+  date: '2026-10-09'
+  topic: AI economics
+  src: blog/media/four-ways-to-run-ai-compute.gif
+  post: which-ai-workload-goes-where
+  description: Hyperscaler, neocloud, colocation and self-hosted AI compute compared on ownership, operations, commercial model, advantages and trade-offs.
+- slug: the-economics-of-an-ai-factory
+  title: The Economics of an AI Factory
+  date: '2026-10-01'
+  topic: AI economics
+  src: blog/media/economics-of-ai-factory.gif
+  post: ai-factory-economics-below-the-waterline
+  description: 'From installed capacity to useful AI output: what sits above the waterline (land, racks, network, GPUs) and what sits below it (energy, utilisation, capital, time-to-token and sovereignty).'
+- slug: beyond-tokenomics-iceberg
+  title: 'Beyond Tokenomics: The Hidden Economics of Enterprise AI'
+  date: 2026-10
+  topic: AI economics
+  description: Tokenomics above the waterline (compute, model precision, token demand, serving efficiency) and datanomics below it (access, preparation, storage, governance, freshness and evaluation), with how each is measured.
+  src: blog/infographics/img/beyond-tokenomics-iceberg.gif
+- slug: your-llm-is-overthinking-this-jev
+  title: 'Your LLM Is Overthinking This: Decision Models for Small Decisions'
+  date: 2026-10
+  topic: Enterprise & agentic AI
+  description: How Jev, a decision model from TypeSafe AI, answers routing, triage and guardrail questions with typed, calibrated outputs instead of generated text, and where it fits alongside LLMs.
+  src: blog/infographics/img/your-llm-is-overthinking-this-jev.gif
+- slug: global-neoclouds-power-and-gpu-footprint
+  title: 'Global Neoclouds: Power and GPU Footprint'
+  date: 2026-10
+  topic: AI infrastructure
+  description: Nine leading neocloud providers, including CoreWeave, Crusoe, IREN, Nebius, Nscale, Firmus, Lambda, Fluidstack and Yotta, with current and contracted megawatts, GPU capacity and GPU platforms.
+  src: blog/infographics/img/global-neoclouds-power-and-gpu-footprint.gif
+- slug: amd-instinct-data-centre-gpu-evolution
+  title: AMD Instinct Data Centre GPU Evolution
+  date: '2026-09-29'
+  topic: AI infrastructure
+  src: blog/media/amd-instinct-gpu-evolution.gif
+  post: amd-instinct-gpu-to-rack
+  description: 'AMD Instinct from the MI100 (2020) to the MI400 series and the Helios rack: architecture, memory and performance of each generation.'
+- slug: pue-the-critical-parameter-for-gw-scale-data-centres
+  title: 'PUE: The Most Critical Parameter for GW-Scale Data Centres'
+  date: '2026-09-25'
+  topic: Sustainability
+  src: blog/media/pue-score.gif
+  post: sustainability-and-economics-same-conversation
+  description: Why power usage effectiveness matters more than ever, where the field stands, liquid versus air cooling, and the world's five best PUE scores.
+- slug: flop-the-real-cost-of-ai-compute
+  title: '$/FLOP: The Real Cost of AI Compute'
+  date: '2026-09-22'
+  topic: AI economics
+  src: blog/media/flop-real-cost-of-ai-compute.gif
+  post: every-ai-token-has-a-hidden-factory
+  description: What $/FLOP measures, what drives it, how compute is getting cheaper while demand explodes, and why it matters for AI service providers.
+- slug: world-wide-data-center-capacity-by-2030
+  title: World Wide Data Center Total Capacity by 2030
+  date: '2026-09-19'
+  topic: Data centres
+  src: blog/media/data-centre-capacity-2030.webp
+  post: data-centre-capacity-2030
+  description: Projected total data centre capacity by 2030 across 29 markets, led by the United States (114-118 GW) and China (about 60 GW).
+- slug: global-data-centre-capacity-june-2026
+  title: Global Data Centre Capacity, June 2026
+  date: '2026-09-08'
+  topic: Data centres
+  src: blog/media/global-data-centre-capacity-2026.gif
+  post: global-data-centre-capacity-who-controls-it
+  description: Operational data centre capacity by country as of June 2026, from the United States (48 GW) and China (32 GW) to Germany, the UK, South Korea, India, Japan, Ireland, Australia and Singapore.
+- slug: ai-data-center-cost-iceberg
+  title: 'AI Data Center Cost: Visible and Hidden'
+  date: 2026-09
+  topic: AI economics
+  description: 'An iceberg of AI data centre costs: land, GPUs, racks and network above the waterline; power, cooling, financing, partner cuts, network topology, staging and stranded capacity below it.'
+  src: blog/infographics/img/ai-data-center-cost-iceberg.gif
+- slug: asia-ai-factory-pipeline-2030
+  title: 'Asia AI Factory and Data Center Pipeline: 2026-2030 Outlook'
+  date: 2026-08
+  topic: Data centres
+  description: Operational data centre capacity in 2026 and projected AI factory capacity by 2030 for China, India, Japan, South Korea, Australia, Malaysia, Singapore, Indonesia, Thailand, the Philippines and Hong Kong.
+  post: asia-ai-infrastructure-buildout
+  src: blog/infographics/img/asia-ai-factory-pipeline-2030.gif
+- slug: agentic-ai-security-vulnerabilities-2
+  title: 'Agentic AI Security Vulnerabilities: Updated'
+  date: 2026-08
+  topic: AI security & governance
+  description: Fourteen agentic AI and MCP attack types, including autojack, agentjacking, MCP supply-chain RCE, zero-click workspace trust and mid-session tool injection, rated by impact.
+  src: blog/infographics/img/agentic-ai-security-vulnerabilities-2.gif
+- slug: india-gigawatt-scale-ai-data-centers
+  title: India's Gigawatt-Scale AI Data Centers
+  date: 2026-07
+  topic: Data centres
+  description: 'Five gigawatt-scale AI data centre projects in India: Reliance Jamnagar, Reliance Vizag, Google''s Visakhapatnam AI hub, AdaniConneX and Yotta, with capacity, investment and timelines.'
+  src: blog/infographics/img/india-gigawatt-scale-ai-data-centers.gif
+- slug: prompt-engineering-vs-loop-engineering
+  title: Prompt Engineering vs Loop Engineering
+  date: 2026-07
+  topic: Enterprise & agentic AI
+  description: Single-pass prompt engineering compared with loop engineering, where a controller iterates against objectives, exit conditions, cost limits and completion checks.
+  src: blog/infographics/img/prompt-engineering-vs-loop-engineering.gif
+- slug: complete-kv-cache-guide
+  title: The Complete KV Cache Guide
+  date: 2026-07
+  topic: AI infrastructure
+  description: How token generation works with and without a KV cache, where the cache lives across GPU HBM, CPU DRAM and NVMe, and how to quantise, tier and prefetch it.
+  src: blog/infographics/img/complete-kv-cache-guide.gif
+- slug: 10-must-have-features-for-an-ai-factory
+  title: 10 Must-Have Features for an AI Factory
+  date: 2026-06
+  topic: AI infrastructure
+  description: 'Ten features every AI factory needs: AI-native compute fabric, infrastructure automation, unified control plane, MLOps and LLMOps, FinOps and chargeback, secure multi-tenancy, observability, data and vector layer, AI security and governance,
+    and an agentic AI runtime.'
+  src: blog/infographics/img/10-must-have-features-for-an-ai-factory.gif
+- slug: how-ai-transformed-silicon-and-computing
+  title: How AI Transformed Silicon and Computing
+  date: 2026-06
+  topic: AI infrastructure
+  description: 'GPUs, TPUs, NPUs, LPUs and DPUs compared: what each does, what it is used for and the vendors shipping them.'
+  src: blog/infographics/img/how-ai-transformed-silicon-and-computing.gif
+- slug: ai-governance-best-practices-insurers
+  title: AI Governance Best Practices From the Most AI-Mature Global Insurers
+  date: 2026-06
+  topic: AI security & governance
+  description: How AXA, Allianz, USAA, Manulife and Intact Financial govern AI, based on the Evident AI Index for insurance.
+  src: blog/infographics/img/ai-governance-best-practices-insurers.gif
+- slug: openclaw-alternatives
+  title: 'OpenClaw Alternatives: 5 Leading Open Source Agents'
+  date: 2026-06
+  topic: Enterprise & agentic AI
+  description: Hermes Agent, NemoClaw, NanoClaw, Microsoft Scout and ZeroClaw compared on architecture, platforms, stack and key outcome.
+  src: blog/infographics/img/openclaw-alternatives.gif
+- slug: data-aware-guardrails
+  title: What AI Guardrails Miss That Data-Aware Guardrails Don't
+  date: 2026-06
+  topic: AI security & governance
+  description: Standard content-level AI guardrails compared with data-aware guardrails that check identity, data sensitivity and permissions, with a capability matrix and four pillars.
+  src: blog/infographics/img/data-aware-guardrails.gif
+- slug: what-ai-governance-can-learn-from-the-data-governance-era
+  title: What AI Governance Can Learn From the Data Governance Era
+  date: '2026-05-29'
+  topic: AI security & governance
+  src: blog/media/ai-governance-data-governance-era.gif
+  post: what-ai-governance-can-learn-from-data-governance
+  description: The data governance crisis then and the AI governance crisis now, a three-layer governance model, and case studies from Commonwealth Bank of Australia and JPMorgan Chase.
+- slug: sdlc-vs-ddlc-vs-aidlc
+  title: SDLC vs DDLC vs AIDLC
+  date: 2026-05
+  topic: Enterprise & agentic AI
+  description: The six phases of the software, data and AI development lifecycles side by side, from requirements and data strategy to production AI operations.
+  src: blog/infographics/img/sdlc-vs-ddlc-vs-aidlc.gif
+- slug: india-14-gw-data-centre-surge
+  title: India's 14 GW Data Centre Surge and the Grid Challenge Behind It
+  date: 2026-05
+  topic: Data centres
+  description: Planned data centre capacity in India by operator, from Reliance (4,000+ MW), AdaniConneX, Google, Tata and AWS to Iron Mountain, against a 2020 base of 375 MW.
+  src: blog/infographics/img/india-14-gw-data-centre-surge.gif
+- slug: how-leading-banks-govern-ai
+  title: How the World's Leading Banks Are Governing AI
+  date: 2026-05
+  topic: AI security & governance
+  description: The AI governance approach of JPMorgan Chase, Capital One, Royal Bank of Canada, Commonwealth Bank of Australia and HSBC.
+  src: blog/infographics/img/how-leading-banks-govern-ai.gif
+- slug: enterprise-agentic-ai-strategy-framework
+  title: Enterprise Agentic AI Strategy Framework
+  date: 2026-05
+  topic: Enterprise & agentic AI
+  description: 'Five pillars of an enterprise agentic AI strategy: business, people, data, technology and governance strategy, with the focus areas for each.'
+  src: blog/infographics/img/enterprise-agentic-ai-strategy-framework.gif
+- slug: how-to-execute-an-ai-governance-strategy
+  title: How to Execute an AI Governance Strategy
+  date: 2026-04
+  topic: AI security & governance
+  description: Gartner AI TRiSM's five layers, an execution model for AI discovery, runtime security and audit, and a 20-week phased plan from GRC strategy to runtime security to governance.
+  src: blog/infographics/img/how-to-execute-an-ai-governance-strategy.gif
+- slug: retail-ai-transformation
+  title: 'Retail AI Transformation: Case Studies'
+  date: 2026-04
+  topic: Enterprise & agentic AI
+  description: How Walmart, Kroger, Sephora, H&M, Harris Farm, Walgreens, Super-Pharm, PillPack and other retailers and pharmacies use AI across stores, inventory, personalisation and prescriptions.
+  src: blog/infographics/img/retail-ai-transformation.gif
+- slug: stop-paying-the-luxury-tax-on-ai-tokens
+  title: How to Stop Paying the "Luxury Tax" on Your AI Tokens
+  date: 2026-04
+  topic: AI economics
+  description: Ten enterprises, including AT&T, BNP Paribas, Spotify, Klarna, Goldman Sachs, Siemens, JPMorgan Chase, SAP, BBVA and HSBC, and how each cut token costs with small models, routing and on-premises inference.
+  src: blog/infographics/img/stop-paying-the-luxury-tax-on-ai-tokens.gif
+- slug: sovereign-ai-coding-assistant
+  title: Build Your Sovereign AI Coding Assistant
+  date: 2026-03
+  topic: Enterprise & agentic AI
+  description: A three-layer sovereign AI coding stack (interface, AI engine, secure infrastructure), what you gain, and a five-step build guide.
+  src: blog/infographics/img/sovereign-ai-coding-assistant.gif
+- slug: nvidia-decade-of-redefining-compute
+  title: NVIDIA's Decade of Redefining Compute
+  date: 2026-03
+  topic: AI infrastructure
+  description: 'NVIDIA data centre architectures from Volta to Feynman: key features, rack power, FLOPS and memory for each generation, from 250 W GPUs to roughly 1 MW racks.'
+  src: blog/infographics/img/nvidia-decade-of-redefining-compute.gif
+- slug: when-open-source-matches-frontier
+  title: When Open Source Matches Frontier
+  date: 2026-03
+  topic: AI economics
+  description: Five open-weight reasoning models that define the March 2026 landscape (GLM-5, GPT-OSS-120B, DeepSeek V3.2, Llama 4, MiMo-V2-Flash) with size, benchmarks, GPUs needed and licence.
+  src: blog/infographics/img/when-open-source-matches-frontier.gif
+- slug: when-ai-goes-industrial
+  title: 'When AI Goes Industrial: Five Shifts After GTC 2026'
+  date: 2026-03
+  topic: AI infrastructure
+  description: 'Five shifts that define the post-GTC 2026 landscape: agents, inference, models, GPUs and confidential computing, each with the signal, the numbers, the technology and the implication.'
+  src: blog/infographics/img/when-ai-goes-industrial.gif
+- slug: ai-factory-governance-baked-in
+  title: Why Your AI Factory Will Fail Without Governance Baked In
+  date: 2026-03
+  topic: AI security & governance
+  description: The CISO, compliance officer and CFO as the new gatekeepers of AI deployment, three pillars of integrated governance (security, compliance, FinOps) and the business case for building governance in from day one.
+  src: blog/infographics/img/ai-factory-governance-baked-in.gif
+- slug: how-enterprises-cut-ai-costs-by-90-percent
+  title: How Enterprises Cut AI Costs by 90%
+  date: 2026-03
+  topic: AI economics
+  description: 'How AT&T, Spotify, Goldman Sachs, Walmart and Honda cut runaway AI spend with small language models and on-premises inference: problem, solution and outcome for each.'
+  src: blog/infographics/img/how-enterprises-cut-ai-costs-by-90-percent.webp
+- slug: sustainable-ai-mistakes
+  title: 5 Mistakes That Make Your AI Unsustainable
+  date: 2026-02
+  topic: Sustainability
+  description: Five mistakes that make AI unsustainable, across model selection, infrastructure, data management, the human element and measurement, with a fix for each.
+  src: blog/infographics/img/sustainable-ai-mistakes.gif
+- slug: agentic-ai-security-vulnerabilities
+  title: Agentic AI Security Vulnerabilities
+  date: 2026-02
+  topic: AI security & governance
+  description: Eight agentic AI and MCP security vulnerabilities (token passthrough, credential theft, rug pull, prompt injection, command injection, tool poisoning, unauthenticated access) with who can exploit each, impact and exploitability.
+  src: blog/infographics/img/agentic-ai-security-vulnerabilities.gif
+- slug: 20-ai-coding-assistants
+  title: '20 AI Coding Assistants: From Idea to Production to Governance'
+  date: 2026-02
+  topic: Enterprise & agentic AI
+  description: 'Twenty AI coding assistants in four tiers: app generators, agentic IDEs, enterprise standards and cloud agents, with what each is best for.'
+  src: blog/infographics/img/20-ai-coding-assistants.gif
+- slug: ai-coding-threats
+  title: AI Coding Threats
+  date: 2026-02
+  topic: AI security & governance
+  description: Published vulnerabilities in AI coding tools including Cursor, GitHub Copilot, Claude Code, Amazon Q, Microsoft 365 Copilot, GitLab Duo and OpenAI Codex, with dates, CVEs and impact.
+  src: blog/infographics/img/ai-coding-threats.gif
+- slug: making-rag-work-in-production
+  title: Making RAG Work in Production
+  date: 2026-02
+  topic: Enterprise & agentic AI
+  description: Pre-retrieval, retrieval and post-retrieval techniques for production RAG, plus six common RAG anti-patterns.
+  src: blog/infographics/img/making-rag-work-in-production.gif
+- slug: top-5-open-source-coding-models
+  title: The Top 5 Open Source Coding Models
+  date: 2026-02
+  topic: Enterprise & agentic AI
+  description: Qwen3-Coder, DeepSeek-Coder V2, Devstral 2, Codestral and StarCoder2 compared on parameters, architecture, context window, languages, licence and GPU needs.
+  src: blog/infographics/img/top-5-open-source-coding-models.gif
+- slug: nvidia-data-center-gpu-evolution
+  title: NVIDIA Data Center GPU Evolution
+  date: '2025-12-18'
+  topic: AI infrastructure
+  src: blog/media/nvidia-data-center-gpu-evolution.gif
+  post: decoding-nvidia-gpu-alphabet
+  description: 'NVIDIA data centre GPUs from Maxwell and Pascal to Volta, Ampere, Hopper, Blackwell and Vera Rubin: the innovation, memory and performance of each generation.'

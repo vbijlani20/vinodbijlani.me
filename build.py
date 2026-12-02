@@ -860,6 +860,100 @@ def build_keynote(k):
     return pg, layout(pg, "speaking", k["title"], f"{k['event']}: {k['title']}", body, img, ev)
 
 
+
+# ------------------------------------------------------------------ infographics library (under the blog)
+INFOGRAPHICS = sorted(load_yaml("infographics.yml") or [], key=lambda i: date_key(i.get("date")), reverse=True)
+IG_TOPICS = ["AI infrastructure", "Data centres", "AI economics", "Enterprise & agentic AI", "AI security & governance", "Sustainability"]
+IG_THUMB_W = 640
+
+
+def ig_thumb(i):
+    return f"blog/infographics/thumbs/{i['slug']}.webp"
+
+
+def ig_page(i):
+    return f"blog/infographics/{i['slug']}/index.html"
+
+
+def ig_alt(i):
+    return f"{i['title']}: infographic by {PROFILE['name']}. {i.get('description', '')}".strip()
+
+
+def ig_ld(i):
+    return {"@context": "https://schema.org", "@type": "ImageObject", "name": i["title"], "description": i.get("description", ""),
+            "contentUrl": f"{SITE_URL}/{i['src']}", "thumbnailUrl": f"{SITE_URL}/{ig_thumb(i)}", "url": f"{SITE_URL}/{ig_page(i).replace('index.html', '')}",
+            "datePublished": str(i.get("date")), "creator": AUTHOR_REF, "author": AUTHOR_REF, "creditText": PROFILE["name"],
+            "copyrightNotice": f"© {PROFILE['name']}", "keywords": i.get("topic", "")}
+
+
+def ig_card(pg, i, heading="h3"):
+    return (f'<a class="ig-card" href="{pg.rel(ig_page(i))}"><span class="ig-img"><img src="{pg.rel(ig_thumb(i))}" alt="{e(ig_alt(i))}" loading="lazy" width="{IG_THUMB_W}"></span>'
+            f'<span class="mono">{e(date_display(i.get("date")))} · {e(i.get("topic", ""))}</span><{heading}>{e(i["title"])}</{heading}></a>')
+
+
+def build_infographics_index():
+    pg = Page("blog/infographics/index.html")
+    counts = {t: sum(1 for i in INFOGRAPHICS if i.get("topic") == t) for t in IG_TOPICS}
+    buttons = f'<button type="button" aria-pressed="true" data-topic="all">All<span>{len(INFOGRAPHICS)}</span></button>' + "".join(
+        f'<button type="button" aria-pressed="false" data-topic="{e(t)}">{e(t)}<span>{n}</span></button>' for t, n in counts.items() if n)
+    cards = "".join(f'<li data-topic="{e(i.get("topic", ""))}">{ig_card(pg, i)}</li>' for i in INFOGRAPHICS)
+    body = f"""<header class="page-head"><div class="wrap"><div class="head-text">
+  <div class="crumb"><a class="stop" href="{pg.rel(URLS['blog'])}" aria-label="Back to the blog">←</a><span class="mono">Blog · {len(INFOGRAPHICS)} infographics</span></div>
+  <h1 class="h1-sm">Infographics</h1>
+  <p class="intro">Every infographic {e(PROFILE['name'])} has published on LinkedIn, newest first: AI factories, data centre capacity, token and AI economics, agentic AI, and AI security and governance. Each one has its own page with a short summary and links to the post behind it.</p>
+</div></div></header>
+<main class="inner"><div class="wrap"><div class="filters" role="group" aria-label="Filter by topic">{buttons}</div>
+<ul class="ig-grid" data-filterable>{cards}</ul></div></main>"""
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Infographics by {PROFILE['name']}", "url": f"{SITE_URL}/blog/infographics/",
+          "author": AUTHOR_REF, "hasPart": [ig_ld(i) for i in INFOGRAPHICS]}
+    return pg, layout(pg, "blog", "Infographics", f"{len(INFOGRAPHICS)} infographics by {PROFILE['name']} on AI factories, data centre capacity, AI economics, agentic AI and AI governance.",
+                      body, ig_thumb(INFOGRAPHICS[0]) if INFOGRAPHICS else None, ld)
+
+
+def build_infographic(i):
+    pg = Page(ig_page(i))
+    posts = {p["slug"]: p for p in POSTS}
+    post = posts.get(i.get("post"))
+    links = []
+    if post:
+        links.append(f'<a class="btn primary" href="{pg.rel("blog/" + post["slug"] + "/index.html")}">Read the blog post: {e(post["title"])}</a>')
+    li = i.get("linkedin") or (post or {}).get("linkedin")
+    if li:
+        links.append(f'<a class="btn" href="{e(li)}">Discuss on LinkedIn</a>')
+    links.append(f'<a class="btn" href="{pg.rel("blog/infographics/index.html")}">All infographics</a>')
+    k = INFOGRAPHICS.index(i)
+    nxt = INFOGRAPHICS[k - 1] if k > 0 else None
+    prv = INFOGRAPHICS[k + 1] if k + 1 < len(INFOGRAPHICS) else None
+    pager = '<nav class="pager" aria-label="More infographics">' + \
+        (f'<a href="{pg.rel(ig_page(prv))}"><span class="mono">← Older</span>{e(prv["title"])}</a>' if prv else "<span></span>") + \
+        (f'<a class="next" href="{pg.rel(ig_page(nxt))}"><span class="mono">Newer →</span>{e(nxt["title"])}</a>' if nxt else "<span></span>") + "</nav>"
+    body = f"""<header class="page-head"><div class="wrap">
+  <div class="crumb"><a class="stop" href="{pg.rel('blog/infographics/index.html')}" aria-label="Back to all infographics">←</a><span class="mono">Infographic · {e(date_display(i.get('date')))} · {e(i.get('topic', ''))}</span></div>
+  <h1 class="h1-sm">{e(i['title'])}</h1>
+  <p class="intro">{e(i.get('description', ''))}</p>
+  <div class="cta">{"".join(links)}</div>
+</div></header>
+<main class="inner"><div class="wrap">
+<figure class="ig-full"><a href="{pg.rel(i['src'])}" data-lightbox aria-label="Enlarge: {e(i['title'])}"><img src="{pg.rel(i['src'])}" alt="{e(ig_alt(i))}" fetchpriority="high"></a>
+<figcaption class="mono">{e(i['title'])} · {e(PROFILE['name'])}</figcaption></figure>
+{pager}</div></main>"""
+    return pg, layout(pg, "blog", i["title"], f"{i['title']}: infographic by {PROFILE['name']}. {i.get('description', '')}", body, i["src"], ig_ld(i))
+
+
+def write_ig_thumbs():
+    """A still of each infographic's first frame for the gallery: small, fast, and indexable as its own image."""
+    from PIL import Image
+    dest = OUT / "blog" / "infographics" / "thumbs"
+    dest.mkdir(parents=True, exist_ok=True)
+    for i in INFOGRAPHICS:
+        src = OUT / i["src"]
+        im = Image.open(src)
+        im.seek(0)
+        im = im.convert("RGB")
+        im.thumbnail((IG_THUMB_W, IG_THUMB_W * 3))
+        im.save(dest / f"{i['slug']}.webp", "WEBP", quality=80)
+
+
 SERIES_NAME = "My Thoughts on AI factory build-outs"
 STRANDS = [
     ("buildout", "The global buildout", "Where data centre capacity sits today, where it is heading by 2030, and how much of the pipeline will actually be delivered."),
@@ -915,10 +1009,17 @@ def build_blog_index():
         + f'<div><span class="mono">{e(date_display(p["date"]))}</span><h3>{e(p["title"])}</h3><p>{e(p.get("summary", ""))}</p>'
         + '<div class="chips">' + "".join(f"<span class=chip>{e(t)}</span>" for t in (p.get("tags") or [])[:3]) + '</div></div>'
         + post_visual(pg, p) + '</a></li>' for p in POSTS)
+    ig_strip = ""
+    if INFOGRAPHICS:
+        ig_strip = (f'<section id="infographics"><div class="sec-head" style="margin-top:64px"><span class="stop">→</span><h2>Infographics</h2>'
+                    f'<div class="more"><a href="{pg.rel("blog/infographics/index.html")}">All {len(INFOGRAPHICS)} infographics →</a></div></div>'
+                    f'<p class="focus-note">Every infographic from LinkedIn in one place, each with its own page.</p>'
+                    f'<div class="ig-grid strip">{"".join(ig_card(pg, i) for i in INFOGRAPHICS[:8])}</div>'
+                    f'<p class="ig-more"><a class="btn" href="{pg.rel("blog/infographics/index.html")}">Browse all {len(INFOGRAPHICS)} infographics</a></p></section>')
     body = page_head("04", "Blog", "Field notes from customer conversations, conferences and the AI infrastructure build-out, each with an infographic summary.",
                      [(len(POSTS), "posts")], page_art(pg, "blog"),
-                     '<span class="mono">Themes</span>' + " · ".join(f'<a href="#data-centres">{e(name)}</a>' for _, name, _ in STRANDS)) + \
-        f'<main class="inner"><div class="wrap">{hub}<div class="sec-head" style="margin-top:64px"><span class="stop">→</span><h2>All posts</h2></div><ul class="post-list">{rows}</ul></div></main>'
+                     '<span class="mono">Themes</span>' + " · ".join(f'<a href="#data-centres">{e(name)}</a>' for _, name, _ in STRANDS) + ' · <a href="infographics/index.html">Infographics</a>') + \
+        f'<main class="inner"><div class="wrap">{hub}<div class="sec-head" style="margin-top:64px"><span class="stop">→</span><h2>All posts</h2></div><ul class="post-list">{rows}</ul>{ig_strip}</div></main>'
     return pg, layout(pg, "blog", "Blog", f"Blog posts by {PROFILE['name']} on data centres, AI factories, token economics, sovereign AI and governance.", body)
 
 
@@ -1135,6 +1236,8 @@ def page_sources(path):
         return [CONTENT / "keynotes" / parts[1]]
     if parts[0] == "speaking" and len(parts) > 2 and parts[1] == "photos":
         return [CONTENT / "gallery", CONTENT / "gallery.yml"]
+    if parts[0] == "blog" and len(parts) > 1 and parts[1] == "infographics":
+        return [CONTENT / "infographics", CONTENT / "infographics.yml"]
     if parts[0] == "blog" and len(parts) == 3:
         return sorted((CONTENT / "blog").glob(f"*{parts[1]}.md")) or [CONTENT / "blog"]
     return [CONTENT]  # home and listing pages change whenever anything is added
@@ -1218,6 +1321,9 @@ def main():
     pages += [build_photo_group(n, items) for n, items in GALLERY_GROUPS.items()]
     pages.append(build_all_photos())
     pages += [build_post(p) for p in POSTS]
+    if INFOGRAPHICS:
+        pages.append(build_infographics_index())
+        pages += [build_infographic(i) for i in INFOGRAPHICS]
     # Old Wix addresses keep working
     pages += [redirect("roles.html", "experience.html", "Experience"), redirect("projects.html", "experience.html", "Experience"),
               redirect("certifications.html", "experience.html", "Experience"), redirect("letter-of-appreciation.html", "index.html", "Home")]
@@ -1244,6 +1350,10 @@ def main():
         shutil.copytree(CONTENT / "gallery", OUT / "gallery", dirs_exist_ok=True)
     if (CONTENT / "blog" / "media").exists():
         shutil.copytree(CONTENT / "blog" / "media", OUT / "blog" / "media", dirs_exist_ok=True)
+    if (CONTENT / "infographics").exists():
+        shutil.copytree(CONTENT / "infographics", OUT / "blog" / "infographics" / "img", dirs_exist_ok=True)
+    if INFOGRAPHICS:
+        write_ig_thumbs()
     (OUT / "feed.xml").write_text(build_feed(), encoding="utf-8")
     public = [(pg.path, content) for pg, content in pages if pg.path not in ("404.html", "roles.html", "projects.html", "certifications.html", "letter-of-appreciation.html")]
     (OUT / "sitemap.xml").write_text(build_sitemap(public), encoding="utf-8")
