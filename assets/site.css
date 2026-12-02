@@ -927,3 +927,4 @@ footer a:hover{color:var(--ink)}
 .hl-badge{display:inline-block;align-self:flex-start;background:var(--accent);color:var(--accent-ink);padding:3px 9px;border-radius:999px;font-size:11px;margin-bottom:6px}
 .ideas{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .video video{position:absolute;inset:0;width:100%;height:100%;background:#000}
+.ph-talk{margin:0 0 56px}.ph-talk .sub-h a{color:inherit;text-decoration:none}.ph-talk .sub-h a:hover{text-decoration:underline}.ph-meta{margin:-6px 0 16px}

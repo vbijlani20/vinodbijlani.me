@@ -752,7 +752,7 @@ def build_speaking():
   <p class="tl-body">{e(k['event'])}</p>{f'<p class="tl-sum">{e(summ)}</p>' if summ else ''}<div class="chips">{badges}</div></div>{thumb}</a></li>""")
         parts.append(f'<div class="year-group" data-group><div class="year-mark">{y}</div><ol class="timeline" style="margin-bottom:12px">{"".join(lis)}</ol></div>')
 
-    jump = '<nav class="jump mono" aria-label="On this page"><a href="#events">On stage</a><a href="#all-talks">All talks</a><a href="#archive">Photo archive</a></nav>'
+    jump = '<nav class="jump mono" aria-label="On this page"><a href="#events">On stage</a><a href="#all-talks">All talks</a><a href="#archive">Photo archive</a><a href="photos/index.html">All photos</a></nav>'
     body = page_head("03", "Speaking", "Keynotes, panels, papers and executive round tables on AI factories, sovereign AI, AI economics and smart cities. Each event lists the date, city, role, what was discussed and where to read more.",
                      [], page_art(pg, "speaking")) + f"""
 <main class="inner"><div class="wrap">{jump}
@@ -782,6 +782,34 @@ def video_embed(k):
     return (f'<h2 class="sub-h">Recording</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{m.group(1)}" '
             f'title="{e(k["title"])}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" '
             'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>')
+
+
+def build_all_photos():
+    """Every speaking photo on one page, grouped by talk: one URL that lets search engines find them all."""
+    pg = Page("speaking/photos/index.html")
+    talks = [k for k in KEYNOTES if k["photos"] and not k.get("graphic")]
+    n = sum(len(k["photos"]) for k in talks) + sum(len(v) for v in GALLERY_GROUPS.values())
+    sections = []
+    for k in talks:
+        caps = k.get("captions") or {}
+        place = " · ".join(x for x in (date_display(k.get("date")), k.get("city")) if x)
+        grid = captioned_grid(pg, [(keynote_photo_rel(k, ph), caps.get(ph.name) or f"{PROFILE['name']} at {k['event']}", k["event"], None, None)
+                                   for ph in k["photos"]])
+        sections.append(f"""<section class="ph-talk"><h2 class="sub-h"><a href="{pg.rel('speaking/' + k['slug'] + '/index.html')}">{e(k['title'])}</a></h2>
+<p class="mono ph-meta">{e(PROFILE['name'])} · {e(k.get('role') or 'Speaker')} · {e(k['event'])}{(' · ' + e(place)) if place else ''}</p>{grid}</section>""")
+    for name, items in GALLERY_GROUPS.items():
+        grid = captioned_grid(pg, [("gallery/" + g["file"], g.get("caption", ""), name, None, None) for g in items])
+        sections.append(f"""<section class="ph-talk"><h2 class="sub-h"><a href="{pg.rel('speaking/photos/' + slugify(name) + '/index.html')}">{e(name)}</a></h2>
+<p class="mono ph-meta">{e(PROFILE['name'])} · photo archive</p>{grid}</section>""")
+    first = talks[0]
+    body = f"""<header class="page-head"><div class="wrap"><div class="head-text">
+  <div class="crumb"><a class="stop" href="{pg.rel(URLS['speaking'])}" aria-label="Back to speaking">←</a><span class="mono">Speaking · {n} photos · {len(talks)} talks</span></div>
+  <h1 class="h1-sm">Speaking photos</h1>
+  <p class="intro">{e(PROFILE['name'])} on stage at keynotes, panels and conferences, newest first. Each set links to the talk's page.</p>
+</div></div></header>
+<main class="inner"><div class="wrap">{"".join(sections)}</div></main>"""
+    return pg, layout(pg, "speaking", "Speaking photos", f"Photos of {PROFILE['name']} speaking at keynotes, panels and conferences: {n} photos from {len(talks)} talks.",
+                      body, keynote_photo_rel(first, first["photos"][0]))
 
 
 def build_keynote(k):
@@ -1101,6 +1129,8 @@ def last_changed(*paths):
 def page_sources(path):
     """The content a page is built from, so its sitemap date only changes when that content does."""
     parts = path.split("/")
+    if path == "speaking/photos/index.html":
+        return [CONTENT / "keynotes", CONTENT / "gallery", CONTENT / "gallery.yml"]
     if parts[0] == "speaking" and len(parts) == 3 and (CONTENT / "keynotes" / parts[1]).exists():
         return [CONTENT / "keynotes" / parts[1]]
     if parts[0] == "speaking" and len(parts) > 2 and parts[1] == "photos":
@@ -1186,6 +1216,7 @@ def main():
              build_books(), build_papers(), build_patents(), build_404()]
     pages += [build_keynote(k) for k in KEYNOTES]
     pages += [build_photo_group(n, items) for n, items in GALLERY_GROUPS.items()]
+    pages.append(build_all_photos())
     pages += [build_post(p) for p in POSTS]
     # Old Wix addresses keep working
     pages += [redirect("roles.html", "experience.html", "Experience"), redirect("projects.html", "experience.html", "Experience"),
