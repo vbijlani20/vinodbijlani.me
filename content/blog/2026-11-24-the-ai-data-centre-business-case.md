@@ -1,6 +1,8 @@
 ---
 title: "The AI data centre business case comes down to three questions"
 date: 2026-11-24
+image: media/economics-of-ai-factory.gif
+image_alt: "The economics of an AI factory: from installed capacity to useful AI output"
 summary: "What it costs to build, what it costs to own and operate, and how much useful output it can sell. Most of the answer sits below the waterline."
 series: dc
 strand: economics

@@ -10,6 +10,13 @@
   description: The 10 largest data centre platforms in APAC ranked by disclosed capacity, from GDS, VNET and CDC to AirTrunk, DayOne, Princeton Digital Group, Bridge, NEXTDC, CtrlS and NTT DATA, split into live, building and planned.
   post: who-actually-holds-the-megawatts-in-apac
   src: blog/infographics/img/who-holds-asia-pacifics-megawatts.gif
+- slug: the-economics-of-an-ai-factory
+  title: The Economics of an AI Factory
+  date: '2026-11-24'
+  topic: AI economics
+  src: blog/media/economics-of-ai-factory.gif
+  post: the-ai-data-centre-business-case
+  description: 'From installed capacity to useful AI output: what sits above the waterline (land, racks, network, GPUs) and what sits below it (energy, utilisation, capital, time-to-token and sovereignty).'
 - slug: ai-factories-delivered-inside-the-pod
   title: 'AI Factories, Delivered: Inside the Pod'
   date: '2026-11-12'
@@ -94,13 +101,13 @@
   src: blog/media/four-ways-to-run-ai-compute.gif
   post: which-ai-workload-goes-where
   description: Hyperscaler, neocloud, colocation and self-hosted AI compute compared on ownership, operations, commercial model, advantages and trade-offs.
-- slug: the-economics-of-an-ai-factory
-  title: The Economics of an AI Factory
+- slug: ai-data-center-cost-iceberg
+  title: 'AI Data Center Cost: Visible and Hidden'
   date: '2026-10-01'
   topic: AI economics
-  src: blog/media/economics-of-ai-factory.gif
+  description: 'An iceberg of AI data centre costs: land, GPUs, racks and network above the waterline; power, cooling, financing, partner cuts, network topology, staging and stranded capacity below it.'
+  src: blog/infographics/img/ai-data-center-cost-iceberg.gif
   post: ai-factory-economics-below-the-waterline
-  description: 'From installed capacity to useful AI output: what sits above the waterline (land, racks, network, GPUs) and what sits below it (energy, utilisation, capital, time-to-token and sovereignty).'
 - slug: beyond-tokenomics-iceberg
   title: 'Beyond Tokenomics: The Hidden Economics of Enterprise AI'
   date: 2026-10
@@ -154,15 +161,16 @@
   src: blog/media/global-data-centre-capacity-2026.gif
   post: global-data-centre-capacity-who-controls-it
   description: Operational data centre capacity by country as of June 2026, from the United States (48 GW) and China (32 GW) to Germany, the UK, South Korea, India, Japan, Ireland, Australia and Singapore.
-- slug: ai-data-center-cost-iceberg
-  title: 'AI Data Center Cost: Visible and Hidden'
-  date: 2026-09
-  topic: AI economics
-  description: 'An iceberg of AI data centre costs: land, GPUs, racks and network above the waterline; power, cooling, financing, partner cuts, network topology, staging and stranded capacity below it.'
-  src: blog/infographics/img/ai-data-center-cost-iceberg.gif
+- slug: how-australia-is-building-its-ai-infrastructure
+  title: How Australia Is Building Its AI Infrastructure
+  date: '2026-08-27'
+  topic: Data centres
+  src: blog/infographics/img/how-australia-is-building-its-ai-infrastructure.webp
+  post: australia-data-centre-capacity
+  description: 'Australia''s data centre capacity doubling from 1.4 GW to 3.2 GW by 2030: where the gigawatts sit, Tasmania and South Australia''s AI factory campuses, the ecosystem stack, and the major players CDC, AirTrunk and Firmus.'
 - slug: asia-ai-factory-pipeline-2030
   title: 'Asia AI Factory and Data Center Pipeline: 2026-2030 Outlook'
-  date: 2026-08
+  date: '2026-08-18'
   topic: Data centres
   description: Operational data centre capacity in 2026 and projected AI factory capacity by 2030 for China, India, Japan, South Korea, Australia, Malaysia, Singapore, Indonesia, Thailand, the Philippines and Hong Kong.
   post: asia-ai-infrastructure-buildout

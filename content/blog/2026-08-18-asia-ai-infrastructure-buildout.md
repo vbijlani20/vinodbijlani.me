@@ -1,6 +1,8 @@
 ---
 title: "Asia's AI infrastructure buildout: $460B, 240 projects and a fivefold rise"
 date: 2026-08-18
+image: infographics/img/asia-ai-factory-pipeline-2030.gif
+image_alt: "Asia AI factory and data center pipeline: 2026 operational capacity and the 2030 outlook by market"
 summary: Asia's AI factory capacity could reach 71 to 84 GW by 2030. Power, economics, security and governance will decide how much of it creates value.
 tags: [Data centres, AI factories, Asia Pacific]
 series: dc

@@ -1,9 +1,9 @@
 ---
 title: AI factory economics gets interesting below the waterline
 date: 2026-10-01
+image: infographics/img/ai-data-center-cost-iceberg.gif
+image_alt: "AI data center cost: the visible costs above the waterline and the hidden costs below it"
 summary: A GPU is a capital decision. Power, cooling, networking, utilisation and staging compound over the life of the AI factory.
-image: media/economics-of-ai-factory.gif
-image_alt: "The economics of an AI factory: the costs below the waterline"
 series: dc
 strand: economics
 tags: [AI factories, AI economics, Data centres]

@@ -1,6 +1,8 @@
 ---
 title: "Australia's data centre capacity is set to more than double by 2030"
 date: 2026-08-27
+image: infographics/img/how-australia-is-building-its-ai-infrastructure.webp
+image_alt: "How Australia is building its AI infrastructure: capacity, players and regional AI factories"
 summary: "The bigger shift is what we build on top of it: regional AI factories designed around energy, and a complete sovereign AI supply chain."
 tags: [Data centres, Sovereign AI, Australia]
 series: dc

@@ -1,6 +1,8 @@
 ---
 title: "Who actually holds the megawatts? APAC's 10 largest data centre operators"
 date: 2026-11-27
+image: infographics/img/who-holds-asia-pacifics-megawatts.gif
+image_alt: "Who holds Asia-Pacific's megawatts? The 10 largest APAC data centre platforms ranked by disclosed capacity"
 summary: "About 25 GW on the books across ten operators, but only 5.8 GW live. APAC's AI build-out is no longer a capacity race. It's a delivery race."
 series: dc
 strand: buildout
