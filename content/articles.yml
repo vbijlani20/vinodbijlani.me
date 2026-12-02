@@ -3,6 +3,8 @@
 # To add one: copy a block, change the fields, keep the date as YYYY-MM-DD (or YYYY-MM if the day is unknown).
 
 # ---------- Forbes Technology Council ----------
+- {date: 2026-11-27, outlet: IT Brief Asia, topic: Governance & security, type: article, title: "AI Governance Is Having Its Data Governance Moment", url: "https://itbrief.asia/story/ai-governance-is-having-its-data-governance-moment", note: "Also published in IT Brief Australia"}
+- {date: 2026-11-27, outlet: IT Brief Australia, topic: Governance & security, type: article, title: "AI Governance Is Having Its Data Governance Moment", url: "https://itbrief.com.au/story/ai-governance-is-having-its-data-governance-moment", note: "Also published in IT Brief Asia"}
 - {date: 2026-10-08, outlet: Forbes, topic: AI infrastructure, focus: ai-factories, type: article, title: "Which AI Workload Goes Where? A CIO's Guide To Hybrid AI", url: "https://www.forbes.com/councils/forbestechcouncil/2026/10/08/which-ai-workload-goes-where-a-cios-guide-to-hybrid-ai/"}
 - {date: 2026-09-21, outlet: Forbes, topic: Agentic AI, type: panel, title: "11 Emerging Capabilities At The Intersection Of Agentic AI And Quantum Technology", url: "https://www.forbes.com/councils/forbestechcouncil/2026/09/21/11-emerging-capabilities-at-the-intersection-of-agentic-ai-and-quantum-technology/"}
 - {date: 2026-09-17, outlet: Forbes, topic: AI economics, focus: ai-factories, type: article, title: "Beneath Tokenomics: Why $/FLOP Is Becoming A Critical AI Cost Metric", url: "https://www.forbes.com/councils/forbestechcouncil/2026/09/17/beneath-tokenomics-why-flop-is-becoming-a-critical-ai-cost-metric/"}

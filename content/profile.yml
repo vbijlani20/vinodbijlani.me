@@ -47,6 +47,7 @@ publication_focus:
   - name: AI security
     blurb: Security, compliance and governance designed into enterprise AI, not layered on.
     articles:
+      - "https://itbrief.asia/story/ai-governance-is-having-its-data-governance-moment"
       - "https://www.forbes.com/councils/forbestechcouncil/2026/03/24/why-your-ai-factory-will-fail-without-security-compliance-and-financial-controls-baked-in/"
       - "https://www.forbes.com/councils/forbestechcouncil/2025/09/10/how-to-deploy-enterprise-ai-securely/"
       - "https://www.forbes.com/councils/forbestechcouncil/2026/02/23/the-code-sovereignty-paradox-why-ai-productivity-is-creating-a-security-debt-crisis/"
