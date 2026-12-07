@@ -4,6 +4,9 @@ event: Melbourne Cloud & Datacenter Convention 2026
 date: '2026-04-23'
 city: Melbourne
 role: Panellist
+links:
+- label: Panel post by Johnson Winter Slattery on LinkedIn
+  url: https://www.linkedin.com/posts/johnson-winter-slattery_datacentres-multicloud-cybersecurity-activity-7453290574683480064-O1Uk
 ---
 
 Panel moderated by Keith Robinson with Dom Pietrzyk, Mehul Majethia and John Burgess, on AI, multi-cloud security and the changing threat landscape.
