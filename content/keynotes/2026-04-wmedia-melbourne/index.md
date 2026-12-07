@@ -15,3 +15,5 @@ captions:
 ---
 
 Industry deep-dive panel moderated by Matthew Schultz (Gravelroad Group) with Samantha Davies (Bendigo Bank), Karen Dermody (Department of Education) and Shefali Gupta (ANZ), on what it takes to move AI and cloud programmes from pilots to enterprise rollouts.
+
+The same day: [the panel on securing the multi-cloud and AI era](../2026-04-wmedia-melbourne-security-panel/index.html).
