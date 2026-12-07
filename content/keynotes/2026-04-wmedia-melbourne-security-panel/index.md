@@ -5,7 +5,6 @@ date: '2026-04-23'
 city: Melbourne
 role: Panellist
 cover: 01.webp
-graphic: true
 captions:
   01.webp: 'Cyber Security Panel: Securing the Multi-Cloud & AI Era, on screen at the Melbourne Cloud & Datacenter Convention 2026.'
 links:
