@@ -4,8 +4,9 @@ event: Melbourne Cloud & Datacenter Convention 2026
 date: '2026-04-23'
 city: Melbourne
 role: Panellist
-cover: 01.webp
+cover: 02.webp
 captions:
+  02.webp: 'Vinod with the panel moderator, Keith Robinson (Partner, Johnson Winter Slattery), after the session.'
   01.webp: 'Cyber Security Panel: Securing the Multi-Cloud & AI Era, on screen at the Melbourne Cloud & Datacenter Convention 2026.'
 links:
 - label: Panel post by Johnson Winter Slattery on LinkedIn
