@@ -261,7 +261,7 @@ def page_art(pg, key):
     if not ph:
         return ""
     pos = f' style="object-position:{e(ph["pos"])}"' if ph.get("pos") else ""
-    img = f'<img src="{pg.rel(ph["src"])}" alt="{e(ph.get("alt", ""))}"{pos} fetchpriority="high">'
+    img = f'<img src="{pg.rel(served_photo(ph["src"]))}" alt="{e(ph.get("alt", ""))}"{pos} fetchpriority="high">'
     if ph.get("link"):
         href = ph["link"] if ph["link"].startswith("http") else pg.rel(ph["link"])
         img = f'<a href="{e(href)}">{img}</a>'
@@ -297,8 +297,48 @@ def row(url, side, h3, desc=""):
     return f'<div class="row">{inner}<span class="arrow"></span></div>'
 
 
+def _seo_slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", str(text).lower()).strip("-")
+
+
+def photo_out_name(k, photo):
+    """Served file name for a talk photo: name, event and year, so image search can tell who and where.
+    The file in content/ keeps its short name (01.jpg); captions, cover and order still use that name."""
+    m = re.match(r"(\d{4})-\d{2}-(.+)", k["slug"])
+    event, year = (m.group(2), m.group(1)) if m else (k["slug"], "")
+    owner = _seo_slug(PROFILE["name"])
+    stem = _seo_slug(photo.stem)
+    return "-".join(x for x in (owner, event, year, stem) if x) + photo.suffix.lower()
+
+
 def keynote_photo_rel(k, photo):
-    return f"speaking/{k['slug']}/photos/{photo.name}"
+    return f"speaking/{k['slug']}/photos/{photo_out_name(k, photo)}"
+
+
+def gallery_out_name(g):
+    f = Path(g["file"])
+    num = re.sub(r"\D", "", f.stem) or _seo_slug(f.stem)
+    return f"{_seo_slug(PROFILE['name'])}-{_seo_slug(g.get('group') or 'on-stage')}-{num}{f.suffix.lower()}"
+
+
+def gallery_rel(g):
+    return "gallery/" + gallery_out_name(g)
+
+
+def served_photo(rel):
+    """Map a content path such as speaking/<talk>/photos/02.jpg (used in profile.yml) to its served name."""
+    m = re.match(r"speaking/([^/]+)/photos/([^/]+)$", rel or "")
+    if m:
+        k = next((k for k in KEYNOTES if k["slug"] == m.group(1)), None)
+        ph = next((ph for ph in (k or {}).get("photos", []) if ph.name == m.group(2)), None)
+        if ph:
+            return keynote_photo_rel(k, ph)
+    m = re.match(r"gallery/([^/]+)$", rel or "")
+    if m:
+        g = next((g for g in GALLERY if g["file"] == m.group(1)), None)
+        if g:
+            return gallery_rel(g)
+    return rel
 
 
 # ------------------------------------------------------------------ infographic
@@ -554,15 +594,15 @@ def captioned_grid(pg, photos):
 
 def build_photo_group(name, items):
     pg = Page(f"speaking/photos/{slugify(name)}/index.html")
-    grid = captioned_grid(pg, [("gallery/" + g["file"], g.get("caption", ""), name, None, None) for g in items])
-    art = f'<figure class="head-art"><img src="{pg.rel("gallery/" + items[0]["file"])}" alt="{e(items[0].get("caption", ""))}" fetchpriority="high"></figure>'
+    grid = captioned_grid(pg, [(gallery_rel(g), g.get("caption", ""), name, None, None) for g in items])
+    art = f'<figure class="head-art"><img src="{pg.rel(gallery_rel(items[0]))}" alt="{e(items[0].get("caption", ""))}" fetchpriority="high"></figure>'
     body = f"""<header class="page-head with-art"><div class="wrap head-grid"><div class="head-text">
   <div class="crumb"><a class="stop" href="{pg.rel(URLS['speaking'])}" aria-label="Back to speaking">←</a><span class="mono">Photo archive · {len(items)} photos</span></div>
   <h1 class="h1-sm">{e(name)}</h1>
   <p class="intro">{e(GROUP_BLURB.get(name, ''))}</p>
 </div>{art}</div></header>
 <main class="inner"><div class="wrap">{grid}</div></main>"""
-    return pg, layout(pg, "speaking", name, f"{name}: photos of {PROFILE['name']}.", body, "gallery/" + items[0]["file"])
+    return pg, layout(pg, "speaking", name, f"{name}: photos of {PROFILE['name']}.", body, gallery_rel(items[0]))
 
 
 STACK = yaml.safe_load((CONTENT / "stack.yml").read_text(encoding="utf-8"))
@@ -719,7 +759,7 @@ def build_speaking():
         page = pg.rel("speaking/photos/" + slugify(name) + "/index.html")
         g0 = items[0]
         archive.append(f"""<article class="ev-card" data-record data-kind="talk keynote panel webinar">
-  <a class="ev-cover" href="{page}"><img src="{pg.rel('gallery/' + g0['file'])}" alt="{e(g0.get('caption', ''))}" loading="lazy"><span class="ev-count mono">{len(items)} photos</span></a>
+  <a class="ev-cover" href="{page}"><img src="{pg.rel(gallery_rel(g0))}" alt="{e(g0.get('caption', ''))}" loading="lazy"><span class="ev-count mono">{len(items)} photos</span></a>
   <div class="ev-body"><span class="mono">Photo archive</span><h3><a href="{page}">{e(name)}</a></h3>
     <p class="ev-sum">{e(GROUP_BLURB.get(name, ''))}</p>
     <div class="ev-foot"><a class="ev-more" href="{page}">View {len(items)} photos →</a></div></div>
@@ -772,7 +812,7 @@ def video_embed(k):
     v = str(k.get("video") or "")
     if v.lower().endswith((".mp4", ".webm")) and (k["folder"] / v).exists():
         pf = Path(v).with_suffix(".jpg").name  # a still from the video, if saved next to it
-        poster = f' poster="{e(pf)}"' if (k["folder"] / pf).exists() else (f' poster="photos/{e(k["photos"][0].name)}"' if k["photos"] else "")
+        poster = f' poster="{e(pf)}"' if (k["folder"] / pf).exists() else (f' poster="photos/{e(photo_out_name(k, k["photos"][0]))}"' if k["photos"] else "")
         label = k.get("video_label") or "Recording"
         return (f'<h2 class="sub-h" id="recording">{e(label)}</h2><div class="video"><video controls preload="metadata" playsinline{poster} '
                 f'aria-label="{e(label + ": " + k["title"])}"><source src="{e(v)}" type="video/{v.rsplit(".", 1)[1].lower()}"></video></div>')
@@ -798,7 +838,7 @@ def build_all_photos():
         sections.append(f"""<section class="ph-talk"><h2 class="sub-h"><a href="{pg.rel('speaking/' + k['slug'] + '/index.html')}">{e(k['title'])}</a></h2>
 <p class="mono ph-meta">{e(PROFILE['name'])} · {e(k.get('role') or 'Speaker')} · {e(k['event'])}{(' · ' + e(place)) if place else ''}</p>{grid}</section>""")
     for name, items in GALLERY_GROUPS.items():
-        grid = captioned_grid(pg, [("gallery/" + g["file"], g.get("caption", ""), name, None, None) for g in items])
+        grid = captioned_grid(pg, [(gallery_rel(g), g.get("caption", ""), name, None, None) for g in items])
         sections.append(f"""<section class="ph-talk"><h2 class="sub-h"><a href="{pg.rel('speaking/photos/' + slugify(name) + '/index.html')}">{e(name)}</a></h2>
 <p class="mono ph-meta">{e(PROFILE['name'])} · photo archive</p>{grid}</section>""")
     first = talks[0]
@@ -836,7 +876,7 @@ def build_keynote(k):
     art = ""
     if k["photos"]:
         cap = (k.get("captions") or {}).get(k["photos"][0].name) or k["event"]
-        art = f'<figure class="head-art"><img src="photos/{e(k["photos"][0].name)}" alt="{e(cap)}" fetchpriority="high"></figure>'
+        art = f'<figure class="head-art"><img src="photos/{e(photo_out_name(k, k["photos"][0]))}" alt="{e(cap)}" fetchpriority="high"></figure>'
     body = f"""<header class="page-head{' with-art' if art else ''}"><div class="wrap{' head-grid' if art else ''}"><div class="head-text">
   <div class="crumb"><a class="stop" href="{pg.rel(URLS['speaking'])}" aria-label="Back to speaking">←</a><span class="mono">{e(k.get('role', ''))} · {e(date_display(k.get('date')))}{(' · ' + e(k['city'])) if k.get('city') else ''}</span></div>
   <h1 class="h1-sm">{e(k['title'])}</h1>
@@ -1338,7 +1378,7 @@ def main():
             dest = OUT / "speaking" / k["slug"] / "photos"
             dest.mkdir(parents=True, exist_ok=True)
             for p in k["photos"]:
-                shutil.copy(p, dest / p.name)
+                shutil.copy(p, dest / photo_out_name(k, p))
         v = str(k.get("video") or "")
         if v.lower().endswith((".mp4", ".webm")) and (k["folder"] / v).exists():
             (OUT / "speaking" / k["slug"]).mkdir(parents=True, exist_ok=True)
@@ -1347,7 +1387,11 @@ def main():
                 shutil.copy(k["folder"] / Path(v).with_suffix(".jpg").name, OUT / "speaking" / k["slug"] / Path(v).with_suffix(".jpg").name)
 
     if (CONTENT / "gallery").exists():
-        shutil.copytree(CONTENT / "gallery", OUT / "gallery", dirs_exist_ok=True)
+        (OUT / "gallery").mkdir(parents=True, exist_ok=True)
+        listed = {g["file"]: gallery_out_name(g) for g in GALLERY}
+        for f in (CONTENT / "gallery").iterdir():
+            if f.is_file():
+                shutil.copy(f, OUT / "gallery" / listed.get(f.name, f.name))
     if (CONTENT / "blog" / "media").exists():
         shutil.copytree(CONTENT / "blog" / "media", OUT / "blog" / "media", dirs_exist_ok=True)
     if (CONTENT / "infographics").exists():

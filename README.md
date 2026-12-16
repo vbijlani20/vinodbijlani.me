@@ -95,6 +95,7 @@ open _site/index.html
 ## Photos on the Speaking page
 
 - Each talk shows one cover photo on the Speaking page; all its photos, with captions, are on the talk's own page.
+- Keep short file names in `content/` (`01.jpg`, `02.webp`). The build publishes them under descriptive names for image search, e.g. `vinod-bijlani-infosys-techzooka-melbourne-2025-03.webp` (name, event, year, number), and archive photos as `vinod-bijlani-<group>-<number>.webp`. Captions, `cover:` and `order:` still use the short names.
 - Choose the cover in the talk's `index.md` front matter with `cover: 03.webp` (otherwise the first photo is used). Captions go under `captions:` and an optional credit under `photo_credit:` (`label`, `url`).
 - For a webinar whose only image is a title card or diagram, add `graphic: true`. The image still shows beside the talk and on its page, but stays out of *On stage* and the home photo strip.
 - Photos not tied to one event live in `content/gallery.yml`, grouped by `group:`; mark the group's cover with `cover: true`.
