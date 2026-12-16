@@ -5,6 +5,7 @@ image: media/how-enterprises-can-own-their-intelligence-forbes.webp
 image_alt: "How Enterprises Can Own Their Intelligence In The Age Of Sovereign AI, by Vinod Bijlani for Forbes Technology Council"
 summary: "It's about never needing to depend on someone else's. Sovereignty is the ability to govern, move and operate the intelligence your business relies on."
 tags: [Sovereign AI, Enterprise AI, AI governance]
+linkedin: https://www.linkedin.com/posts/vinodbijlani_sovereignai-enterpriseai-forbestechcouncil-share-7538567508858093568-DKtb/
 infographic:
   type: steps
   title: Disciplines that build control
