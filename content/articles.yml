@@ -3,6 +3,7 @@
 # To add one: copy a block, change the fields, keep the date as YYYY-MM-DD (or YYYY-MM if the day is unknown).
 
 # ---------- Forbes Technology Council ----------
+- {date: 2026-12-14, outlet: Forbes, topic: Sovereign AI, focus: sovereign-ai, type: article, title: "How Enterprises Can Own Their Intelligence In The Age Of Sovereign AI", url: "https://www.forbes.com/councils/forbestechcouncil/2026/12/14/how-enterprises-can-own-their-intelligence-in-the-age-of-sovereign-ai/"}
 - {date: 2026-11-27, outlet: IT Brief Asia, topic: Governance & security, type: article, title: "AI Governance Is Having Its Data Governance Moment", url: "https://itbrief.asia/story/ai-governance-is-having-its-data-governance-moment", note: "Also published in IT Brief Australia"}
 - {date: 2026-11-27, outlet: IT Brief Australia, topic: Governance & security, type: article, title: "AI Governance Is Having Its Data Governance Moment", url: "https://itbrief.com.au/story/ai-governance-is-having-its-data-governance-moment", note: "Also published in IT Brief Asia"}
 - {date: 2026-10-08, outlet: Forbes, topic: AI infrastructure, focus: ai-factories, type: article, title: "Which AI Workload Goes Where? A CIO's Guide To Hybrid AI", url: "https://www.forbes.com/councils/forbestechcouncil/2026/10/08/which-ai-workload-goes-where-a-cios-guide-to-hybrid-ai/"}

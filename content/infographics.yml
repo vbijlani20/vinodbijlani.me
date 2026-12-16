@@ -3,6 +3,13 @@
 #   src: blog/infographics/img/<file name>   (or blog/media/<file> for an image a blog post already uses)
 #   post: the blog post's slug (optional) · linkedin: the LinkedIn post URL (optional)
 # Dates are YYYY-MM-DD, or YYYY-MM when only the month is known.
+- slug: six-data-centres-that-use-their-surroundings
+  title: Six Data Centres That Use Their Surroundings to Cool, Heat and Power
+  date: '2026-12-08'
+  topic: Data centres
+  description: Lefdal Mine's fjord cooling, Equinix PA10's heat for the Paris Olympic pool, Google's grid-supporting batteries in Belgium, Digital Realty SIN10's water savings, Bahnhof Pionen's district heating and Microsoft's Project Natick on the seabed.
+  post: six-data-centres-that-use-their-surroundings
+  src: blog/infographics/img/six-data-centres-that-use-their-surroundings.gif
 - slug: who-holds-asia-pacifics-megawatts
   title: Who Holds Asia-Pacific's Megawatts?
   date: '2026-11-27'
@@ -45,7 +52,8 @@
   src: blog/infographics/img/agentic-ai-attacks-2026.gif
 - slug: ai-usage-grew-52x-costs-fell-90-percent
   title: AI Usage Grew 52x. Costs Fell 90%.
-  date: 2026-11
+  date: '2026-12-04'
+  post: grow-ai-usage-without-growing-the-bill
   topic: AI economics
   description: Six companies, including Revolut, Prosus, Atlassian, Parity, IBM with Red Hat and Sword Health, that cut AI costs by running AI like a token factory.
   src: blog/infographics/img/ai-usage-grew-52x-costs-fell-90-percent.gif
@@ -57,7 +65,8 @@
   src: blog/infographics/img/tokens-are-the-new-gigabytes.gif
 - slug: how-a-1-gw-ai-data-centre-is-built
   title: How a 1 GW AI Data Centre Is Built
-  date: 2026-11
+  date: '2026-12-01'
+  post: from-one-rack-to-a-1-gw-ai-data-centre
   topic: AI infrastructure
   description: 'From one NVL72 rack (72 GPUs, about 135 kW) to a data hall to a 1 GW site: about 5,700 racks and 410,000 GPUs, where the power goes, and how rack density keeps rising.'
   src: blog/infographics/img/how-a-1-gw-ai-data-centre-is-built.gif
