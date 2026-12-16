@@ -3,7 +3,6 @@ title: 'The AI Trust Factory: a briefing for HPE APAC leaders'
 event: HPE APAC Leadership Summit
 date: '2026-12-10'
 role: Executive briefing
-highlight: true
 cover: 01.webp
 captions:
   01.webp: 'Vinod Bijlani briefing HPE Asia Pacific leaders on the AI Trust Factory at the HPE APAC Leadership Summit.'
