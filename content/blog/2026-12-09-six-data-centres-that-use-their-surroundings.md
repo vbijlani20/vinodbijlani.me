@@ -1,11 +1,12 @@
 ---
 title: "Six data centres that use their surroundings to cool, heat and power"
-date: 2026-12-08
+date: 2026-12-09
 image: infographics/img/six-data-centres-that-use-their-surroundings.gif
 image_alt: "Six data centres that use their surroundings to cool, heat and power: Lefdal Mine, Equinix PA10, Google Belgium, Digital Realty SIN10, Bahnhof Pionen and Microsoft Project Natick"
 summary: "Waste heat from a data centre helped heat the Paris Olympic diving pool. Six projects show what becomes possible when infrastructure is designed around its surroundings."
 series: dc
 strand: factory
+linkedin: https://www.linkedin.com/posts/vinodbijlani_%F0%9D%97%94%F0%9D%97%9C-%F0%9D%97%B1%F0%9D%97%AE%F0%9D%98%81%F0%9D%97%AE-%F0%9D%97%B0%F0%9D%97%B2%F0%9D%97%BB%F0%9D%98%81%F0%9D%97%BF%F0%9D%97%B2-%F0%9D%98%80%F0%9D%97%B6%F0%9D%98%81%F0%9D%97%B2-%F0%9D%98%80%F0%9D%97%B2%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%B0%F0%9D%98%81%F0%9D%97%B6%F0%9D%97%BC%F0%9D%97%BB-share-7536396176682795008-fGc-/
 tags: [Data centres, AI infrastructure, Sustainability, Energy]
 infographic:
   type: steps

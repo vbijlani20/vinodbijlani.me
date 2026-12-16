@@ -6,6 +6,7 @@ image_alt: "AI usage grew 52x. Costs fell 90%. What changed? Six AI economics si
 summary: "Six company experiments, one shared lesson: don't send every task to your most expensive model. Match the model, infrastructure and payment model to the work."
 series: dc
 strand: economics
+linkedin: https://www.linkedin.com/posts/vinodbijlani_what-if-you-could-grow-ai-usage-without-letting-share-7534583823330684928-87LC/
 tags: [AI economics, Token factory, Open models, Inference]
 infographic:
   type: stats

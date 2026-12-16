@@ -5,7 +5,7 @@
 # Dates are YYYY-MM-DD, or YYYY-MM when only the month is known.
 - slug: six-data-centres-that-use-their-surroundings
   title: Six Data Centres That Use Their Surroundings to Cool, Heat and Power
-  date: '2026-12-08'
+  date: '2026-12-09'
   topic: Data centres
   description: Lefdal Mine's fjord cooling, Equinix PA10's heat for the Paris Olympic pool, Google's grid-supporting batteries in Belgium, Digital Realty SIN10's water savings, Bahnhof Pionen's district heating and Microsoft's Project Natick on the seabed.
   post: six-data-centres-that-use-their-surroundings
@@ -26,7 +26,7 @@
   description: 'From installed capacity to useful AI output: what sits above the waterline (land, racks, network, GPUs) and what sits below it (energy, utilisation, capital, time-to-token and sovereignty).'
 - slug: ai-factories-delivered-inside-the-pod
   title: 'AI Factories, Delivered: Inside the Pod'
-  date: '2026-11-12'
+  date: '2026-12-11'
   topic: AI infrastructure
   src: blog/media/ai-factories-delivered.webp
   post: ai-factories-delivered
